@@ -25,6 +25,8 @@ npm run build
 
 公开预览地址：https://cainknightley0-maker.github.io/splt-pets/
 
+推送代码到 `main` 后，GitHub Actions 会自动更新在线预览。
+
 ## 替换素材
 
 将 `assets/pic1.svg` 和 `assets/pic2.svg` 替换为宠物的两张图片，并将 `assets/pic3.svg`、`assets/pic4.svg` 替换为食物图片。使用 SVG 时保持文件名和扩展名不变即可；如果素材是 PNG，请同时将 `src/index.html` 和 `src/renderer.js` 中对应的路径扩展名改为 `.png`。建议使用透明背景素材。
