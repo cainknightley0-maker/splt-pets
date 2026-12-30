@@ -79,23 +79,41 @@ body {
 }
 
 .pet-image {
-  width: 270px;
-  height: 170px;
+  width: 210px;
+  height: 230px;
   object-fit: fill;
   filter: drop-shadow(0 10px 9px rgb(68 45 49 / 15%));
-  animation: squid-squeeze 1.8s ease-in-out infinite;
+  animation: squid-squeeze 2.4s ease-in-out infinite;
 }
 
 @keyframes squid-squeeze {
   0%,
+  12%,
   100% {
-    width: 270px;
-    height: 170px;
+    width: 210px;
+    height: 230px;
   }
 
-  50% {
-    width: 160px;
-    height: 290px;
+  28%,
+  36% {
+    width: 210px;
+    height: 150px;
+  }
+
+  52% {
+    width: 210px;
+    height: 230px;
+  }
+
+  66%,
+  74% {
+    width: 150px;
+    height: 230px;
+  }
+
+  90% {
+    width: 210px;
+    height: 230px;
   }
 }
 
