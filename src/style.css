@@ -97,6 +97,15 @@ body {
   pointer-events: none;
 }
 
+.heart-image {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 48px;
+  height: 44px;
+  pointer-events: none;
+}
+
 .food-menu {
   position: absolute;
   z-index: 3;
@@ -111,7 +120,8 @@ body {
 }
 
 .food-menu[hidden],
-.food-image[hidden] {
+.food-image[hidden],
+.heart-image[hidden] {
   display: none;
 }
 

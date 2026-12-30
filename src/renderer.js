@@ -1,19 +1,20 @@
 const petImage = document.querySelector("#pet-image");
 const foodImage = document.querySelector("#food-image");
+const heartImage = document.querySelector("#heart-image");
 const foodMenu = document.querySelector("#food-menu");
 const petStage = document.querySelector(".pet-stage");
 const petWindow = document.querySelector(".pet-window");
 const isBrowserPreview = !window.petApp;
 
-let pose = 0;
 let mealTimer;
 let dragPosition;
 let previewOffset = { x: 0, y: 0 };
+let heartAnimation;
 
 if (isBrowserPreview) {
   document.body.classList.add("browser-preview");
   document.querySelector("#quit-button").hidden = true;
-  document.querySelector(".hint").textContent = "浏览器在线预览 · 拖动移动 · 右键喂食";
+  document.querySelector(".hint").textContent = "浏览器在线预览 · 自动变形 · 右键喂食";
 }
 
 function setPetSize(width, height) {
@@ -21,23 +22,52 @@ function setPetSize(width, height) {
   petImage.style.height = `${height}px`;
 }
 
-document.querySelector("#stretch-button").addEventListener("click", () => {
-  pose = (pose + 1) % 2;
-  petImage.src = `../assets/pic${pose + 1}.svg`;
-  setPetSize(170, 270);
-});
+function scheduleIdleAction() {
+  setTimeout(() => {
+    const horizontal = Math.random() < 0.5;
+    const pose = Math.random() < 0.5 ? 1 : 2;
+    petImage.src = `../assets/pic${pose}.svg`;
+    setPetSize(190, 210);
 
-document.querySelector("#squash-button").addEventListener("click", () => {
-  pose = (pose + 1) % 2;
-  petImage.src = `../assets/pic${pose + 1}.svg`;
-  setPetSize(270, 165);
-});
+    setTimeout(() => {
+      setPetSize(
+        horizontal ? 290 : 165,
+        horizontal ? 180 : 292
+      );
+    }, 220);
 
-document.querySelector("#reset-button").addEventListener("click", () => {
-  pose = 0;
-  petImage.src = "../assets/pic1.svg";
-  setPetSize(210, 230);
-});
+    setTimeout(() => {
+      setPetSize(
+        horizontal ? 165 : 280,
+        horizontal ? 265 : 178
+      );
+    }, 760);
+
+    setTimeout(() => {
+      setPetSize(210, 230);
+      scheduleIdleAction();
+    }, 1180);
+  }, 1400 + Math.random() * 1800);
+}
+
+function showHeart() {
+  heartAnimation?.cancel();
+  heartImage.hidden = false;
+  heartAnimation = heartImage.animate(
+    [
+      { opacity: 0, transform: "translate(-50%, 10px) scale(0.65)" },
+      { opacity: 1, transform: "translate(-50%, -8px) scale(1.05)", offset: 0.2 },
+      { opacity: 0, transform: "translate(-50%, -52px) scale(0.85)" }
+    ],
+    { duration: 2800, easing: "ease-out" }
+  );
+  heartAnimation.onfinish = () => {
+    heartImage.hidden = true;
+    heartAnimation = undefined;
+  };
+}
+
+scheduleIdleAction();
 
 document.querySelector("#quit-button").addEventListener("click", () => {
   window.petApp?.quit();
@@ -103,6 +133,7 @@ foodMenu.addEventListener("click", (event) => {
     if (bite === 7) {
       clearInterval(mealTimer);
       foodImage.hidden = true;
+      showHeart();
     }
   }, 300);
 });
