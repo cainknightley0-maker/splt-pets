@@ -1,1 +1,30 @@
-# splt-pets
+# 桌宠
+
+一个轻量的 Windows 桌面悬浮宠物。运行应用或双击安装时创建的桌面快捷方式即可召唤宠物；拖动宠物可移动位置，使用动作按钮改变宠物图片的宽高，右键宠物可选择食物。
+
+## 开发运行
+
+需要 Node.js 20 或更高版本。
+
+```sh
+npm install
+npm start
+```
+
+## 构建 Windows 安装包
+
+```sh
+npm run build
+```
+
+安装程序会在桌面创建“桌宠”快捷方式。生成的安装包位于 `dist/`。
+
+## 在线预览
+
+浏览器预览可测试宠物拉伸和右键喂食动画；桌面置顶、系统快捷方式等功能仍需运行 Windows 应用测试。
+
+公开预览地址：https://cainknightley0-maker.github.io/splt-pets/
+
+## 替换素材
+
+将 `assets/pic1.svg` 和 `assets/pic2.svg` 替换为宠物的两张图片，并将 `assets/pic3.svg`、`assets/pic4.svg` 替换为食物图片。使用 SVG 时保持文件名和扩展名不变即可；如果素材是 PNG，请同时将 `src/index.html` 和 `src/renderer.js` 中对应的路径扩展名改为 `.png`。建议使用透明背景素材。

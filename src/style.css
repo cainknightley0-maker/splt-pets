@@ -1,0 +1,135 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #493d42;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  user-select: none;
+}
+
+.pet-window {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px 10px;
+}
+
+.toolbar {
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid rgb(116 84 91 / 12%);
+  border-radius: 18px;
+  background: rgb(255 250 246 / 92%);
+  box-shadow: 0 4px 14px rgb(65 45 52 / 12%);
+}
+
+.pet-name {
+  flex: 1;
+  padding-left: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.toolbar button {
+  min-width: 39px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 12px;
+  background: #f3e7e7;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.toolbar button:hover,
+.food-menu button:hover {
+  background: #ead2d4;
+}
+
+.toolbar .quit-button {
+  min-width: 25px;
+  padding: 3px;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.pet-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.pet-image {
+  width: 210px;
+  height: 230px;
+  object-fit: fill;
+  filter: drop-shadow(0 10px 9px rgb(68 45 49 / 15%));
+  transition: width 420ms ease, height 420ms ease;
+}
+
+.food-image {
+  position: absolute;
+  top: 52%;
+  left: 58%;
+  width: 56px;
+  height: 56px;
+  object-fit: fill;
+  filter: drop-shadow(0 3px 4px rgb(60 40 30 / 20%));
+  pointer-events: none;
+}
+
+.food-menu {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  min-width: 142px;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid #eadcda;
+  border-radius: 12px;
+  background: #fffaf6;
+  box-shadow: 0 6px 20px rgb(50 35 40 / 20%);
+}
+
+.food-menu[hidden],
+.food-image[hidden] {
+  display: none;
+}
+
+.food-menu button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+}
+
+.hint {
+  margin: 0;
+  color: #76676b;
+  font-size: 11px;
+  text-shadow: 0 1px 5px #fff;
+}

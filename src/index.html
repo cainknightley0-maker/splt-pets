@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>桌宠</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <main class="pet-window">
+      <header class="toolbar">
+        <span class="pet-name">小团子</span>
+        <button id="stretch-button" type="button" title="拉伸一下">拉伸</button>
+        <button id="squash-button" type="button" title="压扁一下">压扁</button>
+        <button id="reset-button" type="button" title="恢复原样">复原</button>
+        <button id="quit-button" class="quit-button" type="button" title="退出桌宠">×</button>
+      </header>
+      <section class="pet-stage" aria-label="桌面宠物，右键选择食物">
+        <img id="pet-image" class="pet-image" src="../assets/pic1.svg" alt="桌宠" />
+        <img id="food-image" class="food-image" alt="" hidden />
+        <div id="food-menu" class="food-menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-food="pic3.svg">喂点浆果</button>
+          <button type="button" role="menuitem" data-food="pic4.svg">喂点饼干</button>
+        </div>
+      </section>
+      <p class="hint">拖动移动 · 右键喂食</p>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

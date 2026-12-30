@@ -1,0 +1,53 @@
+name: Deploy desktop pet preview
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/**"
+      - "src/**"
+      - ".github/workflows/deploy-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble static preview
+        run: |
+          mkdir -p _site/preview _site/assets
+          cp src/index.html src/style.css src/preview.css src/renderer.js _site/preview/
+          cp -R assets/. _site/assets/
+          printf '%s\n' \
+            '<!doctype html>' \
+            '<html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./preview/">' \
+            '<title>桌宠在线预览</title><a href="./preview/">打开桌宠在线预览</a></html>' \
+            > _site/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
