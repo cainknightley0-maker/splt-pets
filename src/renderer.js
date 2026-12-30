@@ -2,6 +2,7 @@ const petImage = document.querySelector("#pet-image");
 const foodImage = document.querySelector("#food-image");
 const heartImage = document.querySelector("#heart-image");
 const foodMenu = document.querySelector("#food-menu");
+const petSwitchButton = document.querySelector("[data-switch-pet]");
 const petStage = document.querySelector(".pet-stage");
 const petWindow = document.querySelector(".pet-window");
 const isBrowserPreview = !window.petApp;
@@ -10,18 +11,13 @@ let mealTimer;
 let dragPosition;
 let previewOffset = { x: 0, y: 0 };
 let heartAnimation;
-let pose = 1;
+let currentPet = 1;
 
 if (isBrowserPreview) {
   document.body.classList.add("browser-preview");
   document.querySelector("#quit-button").hidden = true;
   document.querySelector(".hint").textContent = "浏览器在线预览 · 自动上下/左右压缩 · 右键喂食";
 }
-
-petImage.addEventListener("animationiteration", () => {
-  pose = pose === 1 ? 2 : 1;
-  petImage.src = `../assets/pic${pose}.svg`;
-});
 
 function showHeart() {
   heartAnimation?.cancel();
@@ -70,9 +66,10 @@ petWindow.addEventListener("pointerup", () => {
 
 petStage.addEventListener("contextmenu", (event) => {
   event.preventDefault();
+  petSwitchButton.textContent = currentPet === 1 ? "切换为章章" : "切换为鱿鱿";
   const bounds = petStage.getBoundingClientRect();
   foodMenu.style.left = `${Math.max(4, Math.min(event.clientX - bounds.left, bounds.width - 150))}px`;
-  foodMenu.style.top = `${Math.max(4, Math.min(event.clientY - bounds.top, bounds.height - 90))}px`;
+  foodMenu.style.top = `${Math.max(4, Math.min(event.clientY - bounds.top, bounds.height - 130))}px`;
   foodMenu.hidden = false;
 });
 
@@ -83,6 +80,16 @@ document.addEventListener("pointerdown", (event) => {
 });
 
 foodMenu.addEventListener("click", (event) => {
+  if (event.target.closest("[data-switch-pet]")) {
+    currentPet = currentPet === 1 ? 2 : 1;
+    petImage.src = `../assets/pic${currentPet}.svg`;
+    petImage.alt = currentPet === 1 ? "鱿鱼桌宠" : "章鱼桌宠";
+    petStage.setAttribute("aria-label", `${currentPet === 1 ? "鱿鱼" : "章鱼"}桌面宠物，右键选择食物`);
+    petSwitchButton.textContent = currentPet === 1 ? "切换为章章" : "切换为鱿鱿";
+    foodMenu.hidden = true;
+    return;
+  }
+
   const button = event.target.closest("[data-food]");
   if (!button) return;
 

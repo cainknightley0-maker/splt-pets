@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" viewBox="0 0 240 260" preserveAspectRatio="none">
-  <ellipse cx="120" cy="231" rx="72" ry="12" fill="#b9a2a3" opacity=".22"/>
-  <path d="M56 108 48 52q-2-17 13-7l42 35m81 28 8-56q2-17-13-7l-42 35" fill="#f3c9b9" stroke="#9d6c6d" stroke-width="7" stroke-linejoin="round"/>
-  <ellipse cx="120" cy="151" rx="83" ry="82" fill="#ffe1ce" stroke="#9d6c6d" stroke-width="7"/>
-  <ellipse cx="91" cy="147" rx="7" ry="10" fill="#493d42"/>
-  <ellipse cx="149" cy="147" rx="7" ry="10" fill="#493d42"/>
-  <path d="M114 163q6 6 12 0" fill="none" stroke="#b46f78" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="72" cy="166" rx="12" ry="6" fill="#efaaa9" opacity=".72"/>
-  <ellipse cx="168" cy="166" rx="12" ry="6" fill="#efaaa9" opacity=".72"/>
-  <path d="M82 220q38 21 76 0" fill="none" stroke="#e9b5a3" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="120" cy="239" rx="72" ry="10" fill="#b9a2a3" opacity=".22"/>
+  <g fill="none" stroke="#9d6c6d" stroke-width="10" stroke-linecap="round">
+    <path d="M92 166c-2 19-4 34-18 46-8 7-17 4-17-5"/>
+    <path d="M108 174c-3 19-2 32-10 48-5 10-15 10-18 1"/>
+    <path d="M132 174c3 19 2 32 10 48 5 10 15 10 18 1"/>
+    <path d="M148 166c2 19 4 34 18 46 8 7 17 4 17-5"/>
+  </g>
+  <path d="M78 83c-29 4-37 27-16 51l20 12m80-63c29 4 37 27 16 51l-20 12" fill="#f3c9b9" stroke="#9d6c6d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M120 18c-35 0-51 26-47 62l10 69c4 25 19 39 37 46 18-7 33-21 37-46l10-69c4-36-12-62-47-62Z" fill="#ffe1ce" stroke="#9d6c6d" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="102" cy="112" rx="6" ry="9" fill="#493d42"/>
+  <ellipse cx="138" cy="112" rx="6" ry="9" fill="#493d42"/>
+  <path d="M114 130q6 6 12 0" fill="none" stroke="#b46f78" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="88" cy="132" rx="10" ry="5" fill="#efaaa9" opacity=".72"/>
+  <ellipse cx="152" cy="132" rx="10" ry="5" fill="#efaaa9" opacity=".72"/>
+  <path d="M102 164q18 9 36 0" fill="none" stroke="#e9b5a3" stroke-width="5" stroke-linecap="round"/>
 </svg>

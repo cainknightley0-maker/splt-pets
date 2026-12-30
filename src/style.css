@@ -168,6 +168,12 @@ body {
   font-size: 13px;
 }
 
+.food-menu .pet-switch-button {
+  margin-top: 3px;
+  border-top: 1px solid #eadcda;
+  border-radius: 0;
+}
+
 .hint {
   margin: 0;
   color: #76676b;
