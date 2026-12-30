@@ -79,11 +79,24 @@ body {
 }
 
 .pet-image {
-  width: 210px;
-  height: 230px;
+  width: 270px;
+  height: 170px;
   object-fit: fill;
   filter: drop-shadow(0 10px 9px rgb(68 45 49 / 15%));
-  transition: width 420ms ease, height 420ms ease;
+  animation: squid-squeeze 1.8s ease-in-out infinite;
+}
+
+@keyframes squid-squeeze {
+  0%,
+  100% {
+    width: 270px;
+    height: 170px;
+  }
+
+  50% {
+    width: 160px;
+    height: 290px;
+  }
 }
 
 .food-image {

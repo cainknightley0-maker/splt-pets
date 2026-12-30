@@ -10,45 +10,18 @@ let mealTimer;
 let dragPosition;
 let previewOffset = { x: 0, y: 0 };
 let heartAnimation;
+let pose = 1;
 
 if (isBrowserPreview) {
   document.body.classList.add("browser-preview");
   document.querySelector("#quit-button").hidden = true;
-  document.querySelector(".hint").textContent = "浏览器在线预览 · 自动变形 · 右键喂食";
+  document.querySelector(".hint").textContent = "浏览器在线预览 · 自动上下/左右压缩 · 右键喂食";
 }
 
-function setPetSize(width, height) {
-  petImage.style.width = `${width}px`;
-  petImage.style.height = `${height}px`;
-}
-
-function scheduleIdleAction() {
-  setTimeout(() => {
-    const horizontal = Math.random() < 0.5;
-    const pose = Math.random() < 0.5 ? 1 : 2;
-    petImage.src = `../assets/pic${pose}.svg`;
-    setPetSize(190, 210);
-
-    setTimeout(() => {
-      setPetSize(
-        horizontal ? 290 : 165,
-        horizontal ? 180 : 292
-      );
-    }, 220);
-
-    setTimeout(() => {
-      setPetSize(
-        horizontal ? 165 : 280,
-        horizontal ? 265 : 178
-      );
-    }, 760);
-
-    setTimeout(() => {
-      setPetSize(210, 230);
-      scheduleIdleAction();
-    }, 1180);
-  }, 1400 + Math.random() * 1800);
-}
+petImage.addEventListener("animationiteration", () => {
+  pose = pose === 1 ? 2 : 1;
+  petImage.src = `../assets/pic${pose}.svg`;
+});
 
 function showHeart() {
   heartAnimation?.cancel();
@@ -66,8 +39,6 @@ function showHeart() {
     heartAnimation = undefined;
   };
 }
-
-scheduleIdleAction();
 
 document.querySelector("#quit-button").addEventListener("click", () => {
   window.petApp?.quit();
