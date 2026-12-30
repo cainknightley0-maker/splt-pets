@@ -29,4 +29,4 @@ npm run build
 
 ## 替换素材
 
-将 `assets/pic1.svg` 和 `assets/pic2.svg` 替换为宠物的两张图片，并将 `assets/pic3.svg`、`assets/pic4.svg` 替换为食物图片。使用 SVG 时保持文件名和扩展名不变即可；如果素材是 PNG，请同时将 `src/index.html` 和 `src/renderer.js` 中对应的路径扩展名改为 `.png`。建议使用透明背景素材。
+将 `assets/pic1.svg` 和 `assets/pic2.svg` 替换为宠物的两张图片，并将 `assets/pic3.svg`、`assets/pic4.svg` 替换为食物图片。宠物 SVG 根元素需要设置 `preserveAspectRatio="none"`，这样动作才能按单一方向拉伸；使用 PNG 时保持透明背景即可。如果素材扩展名改为 PNG，请同时更新 `src/index.html` 和 `src/renderer.js` 中对应的路径。
